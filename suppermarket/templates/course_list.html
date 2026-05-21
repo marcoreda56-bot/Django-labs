@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Courses List</h2>
+    <table class="table table-striped bg-white mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Course Name</th><th>Hours</th><th>Level</th><th>Teacher</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.name }}</td>
+                <td>{{ course.hours }}</td>
+                <td>{{ course.level }}</td>
+                <td>{{ course.teacher.name|default:"No Teacher Assigned" }}</td>
+                <td>
+                    <a href="{% url 'assign_teacher' course.id %}" class="btn btn-sm btn-warning">Assign Teacher</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock content %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="p-5 bg-light rounded shadow-sm">
+    <h1 class="text-primary">Welcome to Supermarket</h1>
+    <p class="lead">
+        This is a simple Django project using Bootstrap.
+    </p>
+    <img src="{% static 'images/ph1.jpg' %}" alt="Supermarket" class="img-fluid rounded" class="w-25">
+    <button class="btn btn-success">Shop Now</button>
+</div>
+
+{% endblock content %}
