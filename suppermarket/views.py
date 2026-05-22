@@ -1,8 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, UpdateView, DeleteView
 from django.contrib import messages
 from django.core.exceptions import ValidationError
-from .models import Student, Course, Teacher, StudentCourseGrade
-from .forms import AssignTeacherForm, AddCourseToStudentForm
+from .models import Student, Course, Teacher, StudentCourseGrade,Student
+from .forms import AssignTeacherForm, AddCourseToStudentForm,StudentForm
 
 def home(request):
     return render(request, 'home.html')
@@ -84,3 +86,23 @@ def assign_teacher(request, course_id):
     else:
         form = AssignTeacherForm(instance=course)
     return render(request, 'assign_teacher.html', {'form': form, 'course': course})
+
+
+class StudentCreateView(CreateView):
+    model = Student
+    form_class = StudentForm
+    template_name = 'student_form.html'
+    success_url = reverse_lazy('student_list') 
+
+# 2. تعديل بيانات طالب
+class StudentUpdateView(UpdateView):
+    model = Student
+    form_class = StudentForm
+    template_name = 'student_form.html' 
+    success_url = reverse_lazy('student_list')
+
+# 3. مسح طالب
+class StudentDeleteView(DeleteView):
+    model = Student
+    template_name = 'student_confirm_delete.html' 
+    success_url = reverse_lazy('student_list')
